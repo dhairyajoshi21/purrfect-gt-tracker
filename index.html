@@ -170,8 +170,8 @@
           </svg>
         </div>
         <div class="text-sm leading-snug">
-          <p class="font-display font-bold text-ink">Add Purrfect GT to Home Screen</p>
-          <p class="text-xs text-muted">Works offline in Brave &amp; Chrome like a native study app.</p>
+          <p class="font-display font-bold text-ink">Install Purrfect GT as an App</p>
+          <p id="install-banner-subtitle" class="text-xs text-muted">Add to Chrome, Brave, or your Home Screen for a full-screen study app.</p>
         </div>
       </div>
       <div class="flex items-center gap-2 ml-auto">
@@ -210,7 +210,14 @@
       </div>
 
       <!-- Action Buttons -->
-      <div class="flex items-center gap-2.5 self-start sm:self-center">
+      <div class="flex items-center flex-wrap gap-2.5 self-start sm:self-center">
+        <button id="header-install-btn" class="px-3.5 py-2.5 rounded-2xl bg-lavender/90 hover:bg-lavender border border-purple-200 text-purple-900 text-sm font-bold shadow-card flex items-center gap-2 transition active:scale-95 cursor-pointer">
+          <svg class="w-4 h-4 text-purple-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Install</span>
+        </button>
+
         <button id="open-settings-btn" class="px-3.5 py-2.5 rounded-2xl bg-white/85 hover:bg-white border border-purple-100 text-ink text-sm font-bold shadow-card flex items-center gap-2 transition cursor-pointer">
           <svg class="w-4 h-4 text-purple-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
@@ -490,6 +497,59 @@
     </div>
   </div>
 
+  <!-- PWA Install Guide Modal (Chrome Desktop / Android / iOS / Self-Host) -->
+  <div id="install-guide-modal" class="hidden fixed inset-0 z-[55] flex items-center justify-center p-4 bg-purple-950/35 backdrop-blur-sm">
+    <div class="bg-[#FDF9FF] border-2 border-white rounded-3xl w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl p-5 sm:p-6 animate-pop">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">📲</span>
+          <h3 class="font-display font-bold text-lg text-ink">Install Purrfect GT</h3>
+        </div>
+        <button id="close-install-guide-btn" class="p-1.5 rounded-xl hover:bg-lavender text-muted cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Dynamic Status Pill -->
+      <div id="pwa-status-box" class="mb-4 p-3.5 rounded-2xl bg-lavender/70 border border-purple-200 text-xs text-ink">
+        <p id="pwa-status-title" class="font-display font-bold text-sm text-purple-900 mb-0.5">Checking Chrome install status…</p>
+        <p id="pwa-status-desc" class="text-muted leading-relaxed">You can install this app directly in Chrome for a clean, standalone window.</p>
+      </div>
+
+      <!-- 1-Click Native Prompt Button (Shown when Chrome fires beforeinstallprompt) -->
+      <button id="modal-native-install-btn" class="hidden w-full mb-4 py-3 px-4 rounded-2xl bg-gradient-to-r from-purple-500 to-pink-400 hover:from-purple-600 hover:to-pink-500 text-white text-sm font-bold shadow-soft transition active:scale-95 cursor-pointer">
+        ✨ Install Now in Chrome
+      </button>
+
+      <!-- Step-by-step Browser Instructions -->
+      <div class="space-y-2.5 text-xs text-ink">
+        <div class="p-3.5 rounded-2xl bg-white border border-purple-100 space-y-1">
+          <p class="font-display font-bold text-sm text-purple-900">Chrome (Desktop)</p>
+          <p class="text-muted leading-relaxed">Click the <strong>Install icon (⊕)</strong> on the right side of Chrome’s address bar, or open <strong>Menu (⋮) → Cast, save, and share → Install page as app</strong>.</p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-white border border-purple-100 space-y-1">
+          <p class="font-display font-bold text-sm text-purple-900">Chrome / Brave (Android)</p>
+          <p class="text-muted leading-relaxed">Tap <strong>Menu (⋮)</strong> at the top-right → tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-white border border-purple-100 space-y-1">
+          <p class="font-display font-bold text-sm text-purple-900">Safari (iPhone / iPad)</p>
+          <p class="text-muted leading-relaxed">Tap the <strong>Share</strong> icon → scroll down and tap <strong>Add to Home Screen</strong>.</p>
+        </div>
+
+        <!-- Optional Service Worker download for hosting over HTTPS -->
+        <div class="p-3.5 rounded-2xl bg-mint/60 border border-emerald-200 space-y-2">
+          <p class="font-display font-bold text-sm text-emerald-950">Hosting on GitHub Pages / Netlify?</p>
+          <p class="text-emerald-900/80 leading-relaxed">Chrome’s automatic 1-click install prompt requires HTTPS and a Service Worker file (<code class="font-bold">sw.js</code>) in the same folder.</p>
+          <button id="download-sw-btn" type="button" class="w-full py-2 px-3 rounded-xl bg-white hover:bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold transition cursor-pointer">
+            Download Offline sw.js File
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
     <div class="px-4 py-2.5 rounded-2xl bg-ink text-white text-xs sm:text-sm font-bold shadow-xl flex items-center gap-2">
@@ -499,28 +559,135 @@
   </div>
 
   <script>
-    // 1. Dynamic PWA Manifest Blob for Brave & Chrome Homescreen Install
-    (function setupDynamicManifest() {
-      const iconSvg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='46' fill='%23F3E8FF'/><path d='M42 82 L64 36 L90 60 Q96 58 102 60 L128 36 L150 82 Q158 124 130 148 Q96 166 62 148 Q34 124 42 82 Z' fill='%23FFD6E7' stroke='%234A3F5C' stroke-width='7' stroke-linejoin='round'/><circle cx='74' cy='102' r='7.5' fill='%234A3F5C'/><circle cx='118' cy='102' r='7.5' fill='%234A3F5C'/><path d='M89 115 Q96 123 103 115' fill='none' stroke='%234A3F5C' stroke-width='6' stroke-linecap='round'/></svg>`;
-      const iconUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(iconSvg)}`;
-      const manifest = {
-        name: "Purrfect GT Tracker",
-        short_name: "Purrfect GT",
-        start_url: "./",
-        display: "standalone",
-        background_color: "#FDF9FF",
-        theme_color: "#E9D8FD",
-        icons: [
-          { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
-          { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
-        ]
-      };
-      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-      const manifestURL = URL.createObjectURL(blob);
-      const link = document.createElement("link");
-      link.rel = "manifest";
-      link.href = manifestURL;
-      document.head.appendChild(link);
+    // 1. Dynamic PWA Manifest (with Chrome-required 192x192 & 512x512 PNG icons) + Service Worker
+    function generateCatPngIcon(size) {
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      const s = size / 192;
+
+      // Pastel lavender rounded background
+      const r = 44 * s;
+      ctx.fillStyle = "#F3E8FF";
+      ctx.beginPath();
+      ctx.moveTo(r, 0);
+      ctx.arcTo(size, 0, size, size, r);
+      ctx.arcTo(size, size, 0, size, r);
+      ctx.arcTo(0, size, 0, 0, r);
+      ctx.arcTo(0, 0, size, 0, r);
+      ctx.closePath();
+      ctx.fill();
+
+      // Cat head & ears
+      ctx.fillStyle = "#FFD6E7";
+      ctx.strokeStyle = "#4A3F5C";
+      ctx.lineWidth = 7 * s;
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(42 * s, 82 * s);
+      ctx.lineTo(64 * s, 36 * s);
+      ctx.lineTo(90 * s, 60 * s);
+      ctx.quadraticCurveTo(96 * s, 58 * s, 102 * s, 60 * s);
+      ctx.lineTo(128 * s, 36 * s);
+      ctx.lineTo(150 * s, 82 * s);
+      ctx.quadraticCurveTo(158 * s, 124 * s, 130 * s, 148 * s);
+      ctx.quadraticCurveTo(96 * s, 166 * s, 62 * s, 148 * s);
+      ctx.quadraticCurveTo(34 * s, 124 * s, 42 * s, 82 * s);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Blush cheeks
+      ctx.fillStyle = "rgba(249, 168, 212, 0.7)";
+      ctx.beginPath();
+      ctx.ellipse(58 * s, 114 * s, 10 * s, 6 * s, 0, 0, Math.PI * 2);
+      ctx.ellipse(134 * s, 114 * s, 10 * s, 6 * s, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Eyes
+      ctx.fillStyle = "#4A3F5C";
+      ctx.beginPath();
+      ctx.arc(74 * s, 102 * s, 7.5 * s, 0, Math.PI * 2);
+      ctx.arc(118 * s, 102 * s, 7.5 * s, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Eye sparkles
+      ctx.fillStyle = "#FFFFFF";
+      ctx.beginPath();
+      ctx.arc(76.5 * s, 99.5 * s, 2.5 * s, 0, Math.PI * 2);
+      ctx.arc(120.5 * s, 99.5 * s, 2.5 * s, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Cute smile
+      ctx.strokeStyle = "#4A3F5C";
+      ctx.lineWidth = 6 * s;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(88 * s, 115 * s);
+      ctx.quadraticCurveTo(96 * s, 123 * s, 104 * s, 115 * s);
+      ctx.stroke();
+
+      return canvas.toDataURL("image/png");
+    }
+
+    (function setupPwaManifestAndSw() {
+      try {
+        const icon192 = generateCatPngIcon(192);
+        const icon512 = generateCatPngIcon(512);
+
+        // Update Apple Touch Icon with generated PNG for crisp iOS homescreen icon
+        const appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
+        if (appleIcon) appleIcon.href = icon192;
+
+        // Use current HTTPS/localhost URL when hosted so Chrome validates start_url & scope
+        const isHttp = window.location.protocol === "https:" || window.location.protocol === "http:";
+        const startUrl = isHttp ? window.location.href : "./";
+        const scopeUrl = isHttp ? window.location.href.replace(/[^/]*$/, "") : "./";
+
+        const manifest = {
+          id: startUrl,
+          name: "Purrfect GT Tracker",
+          short_name: "Purrfect GT",
+          description: "A cute, motivating pastel study tracker for Marrow Grand Tests (GT).",
+          start_url: startUrl,
+          scope: scopeUrl,
+          display: "standalone",
+          orientation: "portrait-primary",
+          background_color: "#FDF9FF",
+          theme_color: "#E9D8FD",
+          categories: ["education", "productivity"],
+          icons: [
+            { src: icon192, sizes: "192x192", type: "image/png", purpose: "any" },
+            { src: icon192, sizes: "192x192", type: "image/png", purpose: "maskable" },
+            { src: icon512, sizes: "512x512", type: "image/png", purpose: "any" },
+            { src: icon512, sizes: "512x512", type: "image/png", purpose: "maskable" }
+          ]
+        };
+
+        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const manifestURL = URL.createObjectURL(blob);
+        const link = document.createElement("link");
+        link.rel = "manifest";
+        link.href = manifestURL;
+        document.head.appendChild(link);
+
+        // Register ./sw.js automatically when served over HTTPS or localhost
+        const isSecureOrigin =
+          window.location.protocol === "https:" ||
+          window.location.hostname === "localhost" ||
+          window.location.hostname === "127.0.0.1";
+
+        if ("serviceWorker" in navigator && isSecureOrigin) {
+          window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./sw.js").catch(() => {
+              // Single-file mode without sw.js hosted alongside; silently ignore
+            });
+          });
+        }
+      } catch (err) {
+        console.warn("PWA manifest setup skipped:", err);
+      }
     })();
 
     // 2. App State & Storage (Empty start - no preloaded example GTs)
@@ -1062,146 +1229,96 @@
         masterGain.gain.setValueAtTime(0.20, now + duration - 0.25);
         masterGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
-        lfo.connect(lfoGain);
-        lfoGain.connect(filter.frequency);
+    // 11. Homescreen Install Banner & Chrome PWA Install Flow
+    const installBanner = document.getElementById("install-banner");
+    const installBannerSubtitle = document.getElementById("install-banner-subtitle");
+    const headerInstallBtn = document.getElementById("header-install-btn");
+    const installGuideModal = document.getElementById("install-guide-modal");
+    const modalNativeInstallBtn = document.getElementById("modal-native-install-btn");
+    const pwaStatusTitle = document.getElementById("pwa-status-title");
+    const pwaStatusDesc = document.getElementById("pwa-status-desc");
 
-        purrOsc.connect(filter);
-        filter.connect(masterGain);
-        masterGain.connect(audioCtx.destination);
+    const isStandalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
 
-        purrOsc.start(now);
-        lfo.start(now);
+    function updateInstallUi() {
+      if (isStandalone) {
+        installBanner.classList.add("hidden");
+        headerInstallBtn.classList.add("hidden");
+        return;
+      }
 
-        purrOsc.stop(now + duration);
-        lfo.stop(now + duration);
-      } catch (err) {
-        console.error("Purr audio error:", err);
+      headerInstallBtn.classList.remove("hidden");
+
+      if (deferredPrompt) {
+        installBanner.classList.remove("hidden");
+        installBannerSubtitle.textContent = "Ready for 1-click install right into Chrome!";
+        modalNativeInstallBtn.classList.remove("hidden");
+        pwaStatusTitle.textContent = "Ready for 1-Click Install ✓";
+        pwaStatusDesc.textContent = "Chrome is ready to install Purrfect GT as a standalone app on your device.";
+      } else {
+        modalNativeInstallBtn.classList.add("hidden");
+        const isFileProtocol = window.location.protocol === "file:";
+        if (isFileProtocol) {
+          pwaStatusTitle.textContent = "Opened as a Local File";
+          pwaStatusDesc.textContent = "Chrome enables the 1-click Install popup over HTTPS (like GitHub Pages/Netlify). You can still pin it via Chrome Menu (⋮) → Install page as app.";
+        } else {
+          pwaStatusTitle.textContent = "Install via Chrome Menu";
+          pwaStatusDesc.textContent = "If Chrome’s automatic prompt hasn’t appeared yet, use the quick steps below to install Purrfect GT as an app.";
+        }
       }
     }
-
-    document.getElementById("pet-cat-btn").addEventListener("click", (e) => {
-      const heart = document.getElementById("heart-pop");
-      heart.classList.remove("hidden");
-      const pool = MOTIVATION_QUOTES.pet;
-      document.getElementById("motivation-quote").textContent = pool[Math.floor(Math.random() * pool.length)];
-      playCatPurr();
-      spawnSparkles(e.clientX, e.clientY);
-      setTimeout(() => heart.classList.add("hidden"), 900);
-    });
-
-    // 9. Filters, Search & Chart Toggle
-    document.querySelectorAll(".filter-pill").forEach(btn => {
-      btn.addEventListener("click", () => {
-        currentFilter = btn.dataset.filter;
-        document.querySelectorAll(".filter-pill").forEach(p => {
-          p.classList.remove("bg-ink", "text-white", "shadow-sm");
-          p.classList.add("bg-white/80", "text-muted", "border", "border-purple-100");
-        });
-        btn.classList.remove("bg-white/80", "text-muted", "border", "border-purple-100");
-        btn.classList.add("bg-ink", "text-white", "shadow-sm");
-        renderList();
-      });
-    });
-
-    document.getElementById("search-input").addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      renderList();
-    });
-
-    document.getElementById("chart-mode-pct").addEventListener("click", () => {
-      chartMode = "pct";
-      document.getElementById("chart-mode-pct").className = "px-3 py-1 rounded-xl text-xs font-bold bg-white text-purple-800 shadow-sm transition cursor-pointer";
-      document.getElementById("chart-mode-raw").className = "px-3 py-1 rounded-xl text-xs font-bold text-muted hover:text-ink transition cursor-pointer";
-      renderChart();
-    });
-
-    document.getElementById("chart-mode-raw").addEventListener("click", () => {
-      chartMode = "raw";
-      document.getElementById("chart-mode-raw").className = "px-3 py-1 rounded-xl text-xs font-bold bg-white text-purple-800 shadow-sm transition cursor-pointer";
-      document.getElementById("chart-mode-pct").className = "px-3 py-1 rounded-xl text-xs font-bold text-muted hover:text-ink transition cursor-pointer";
-      renderChart();
-    });
-
-    // 10. Settings / Backup / Clear Data
-    const settingsModal = document.getElementById("settings-modal");
-    document.getElementById("open-settings-btn").addEventListener("click", () => settingsModal.classList.remove("hidden"));
-    document.getElementById("close-settings-btn").addEventListener("click", () => settingsModal.classList.add("hidden"));
-
-    document.getElementById("export-json-btn").addEventListener("click", () => {
-      const dataStr = JSON.stringify(gtEntries, null, 2);
-      const blob = new Blob([dataStr], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `purrfect-marrow-gt-backup-${new Date().toISOString().split("T")[0]}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("Backup downloaded!");
-    });
-
-    document.getElementById("import-json-input").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        try {
-          const imported = JSON.parse(ev.target.result);
-          if (!Array.isArray(imported)) throw new Error("Invalid format");
-          gtEntries = imported;
-          saveEntries();
-          renderAll();
-          settingsModal.classList.add("hidden");
-          showToast(`Imported ${imported.length} GTs!`);
-        } catch {
-          showToast("Could not read JSON backup");
-        }
-      };
-      reader.readAsText(file);
-      e.target.value = "";
-    });
-
-    document.getElementById("clear-data-btn").addEventListener("click", () => {
-      settingsModal.classList.add("hidden");
-      openConfirm("Clear all GT entries?", "This deletes all GTs stored in this browser.", () => {
-        gtEntries = [];
-        saveEntries();
-        renderAll();
-        showToast("All GT data cleared");
-      });
-    });
-
-    document.getElementById("confirm-cancel-btn").addEventListener("click", closeConfirm);
-    document.getElementById("confirm-ok-btn").addEventListener("click", () => {
-      if (confirmCallback) confirmCallback();
-      closeConfirm();
-    });
-
-    // 11. Homescreen Install Banner (Brave / Chrome)
-    const installBanner = document.getElementById("install-banner");
-    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
 
     if (!isStandalone && !localStorage.getItem(INSTALL_DISMISSED_KEY)) {
       installBanner.classList.remove("hidden");
     }
+    updateInstallUi();
 
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredPrompt = e;
-      if (!isStandalone) installBanner.classList.remove("hidden");
+      updateInstallUi();
     });
 
-    document.getElementById("install-action-btn").addEventListener("click", async () => {
+    window.addEventListener("appinstalled", () => {
+      deferredPrompt = null;
+      installBanner.classList.add("hidden");
+      headerInstallBtn.classList.add("hidden");
+      installGuideModal.classList.add("hidden");
+      spawnSparkles(window.innerWidth / 2, 120);
+      showToast("Purrfect GT installed as an app! 🎉");
+    });
+
+    async function triggerPwaInstall() {
       if (deferredPrompt) {
-        deferredPrompt.prompt();
-        const { outcome } = await deferredPrompt.userChoice;
-        if (outcome === "accepted") {
-          installBanner.classList.add("hidden");
-          showToast("Added to Home Screen!");
+        try {
+          deferredPrompt.prompt();
+          const { outcome } = await deferredPrompt.userChoice;
+          if (outcome === "accepted") {
+            installBanner.classList.add("hidden");
+            headerInstallBtn.classList.add("hidden");
+            installGuideModal.classList.add("hidden");
+            showToast("Installing Purrfect GT…");
+          }
+          deferredPrompt = null;
+          updateInstallUi();
+        } catch (err) {
+          console.error("Install prompt error:", err);
+          installGuideModal.classList.remove("hidden");
         }
-        deferredPrompt = null;
       } else {
-        settingsModal.classList.remove("hidden");
+        updateInstallUi();
+        installGuideModal.classList.remove("hidden");
       }
+    }
+
+    document.getElementById("install-action-btn").addEventListener("click", triggerPwaInstall);
+    headerInstallBtn.addEventListener("click", triggerPwaInstall);
+    modalNativeInstallBtn.addEventListener("click", triggerPwaInstall);
+
+    document.getElementById("close-install-guide-btn").addEventListener("click", () => {
+      installGuideModal.classList.add("hidden");
     });
 
     document.getElementById("install-dismiss-btn").addEventListener("click", () => {
@@ -1209,8 +1326,58 @@
       localStorage.setItem(INSTALL_DISMISSED_KEY, "true");
     });
 
+    // Downloadable sw.js for full offline PWA support when hosted on HTTPS
+    document.getElementById("download-sw-btn").addEventListener("click", () => {
+      const swSource = `// Purrfect GT Tracker - Offline Service Worker
+const CACHE_NAME = "purrfect-gt-cache-v1";
+const ASSETS = ["./", "./index.html"];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).catch(() => {})
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      const networkFetch = fetch(event.request)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
+          return res;
+        })
+        .catch(() => cached);
+      return cached || networkFetch;
+    })
+  );
+});
+`;
+      const blob = new Blob([swSource], { type: "application/javascript" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "sw.js";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("sw.js downloaded! Place next to your HTML file.");
+    });
+
     // Close modals on backdrop click
-    [gtModal, settingsModal, document.getElementById("confirm-modal")].forEach(modal => {
+    [gtModal, settingsModal, installGuideModal, document.getElementById("confirm-modal")].forEach(modal => {
       modal.addEventListener("click", (e) => {
         if (e.target === modal) modal.classList.add("hidden");
       });
